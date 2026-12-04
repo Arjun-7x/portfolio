@@ -1,0 +1,1795 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Arjun Kanagala | Penetration Tester & Ethical Hacker</title>
+<meta name="description" content="Arjun Kanagala — CEH-certified penetration tester, cybersecurity intern and B.Tech CSE student specializing in web application security, vulnerability assessment, and offensive security.">
+<meta name="theme-color" content="#080b10">
+<meta property="og:title" content="Arjun Kanagala | Penetration Tester">
+<meta property="og:description" content="CEH-certified ethical hacker & B.Tech CSE student. Web app security, vulnerability assessment, offensive security projects.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Arjun Kanagala | Penetration Tester">
+<meta name="twitter:description" content="CEH-certified ethical hacker. Web app security, labs, and offensive security projects.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23080b10'/><text x='16' y='22' text-anchor='middle' font-family='monospace' font-size='14' font-weight='700' fill='%2338bdf8'>AK</text></svg>">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+:root {
+  --bg: #080b10;
+  --bg2: #0c1017;
+  --surface: #11161f;
+  --surface2: #161c28;
+  --border: rgba(255,255,255,.07);
+  --border2: rgba(255,255,255,.12);
+  --text: #e6edf5;
+  --muted: #8b9aab;
+  --dim: #5c6b7a;
+  --accent: #38bdf8;
+  --accent2: #7dd3fc;
+  --accent-dim: rgba(56,189,248,.12);
+  --accent-glow: rgba(56,189,248,.25);
+  --violet: #a78bfa;
+  --violet-dim: rgba(167,139,250,.12);
+  --amber: #fbbf24;
+  --success: #34d399;
+  --ease: cubic-bezier(.22,.7,.25,1);
+  --ease-out: cubic-bezier(.16,1,.3,1);
+  --mono: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace;
+  --sans: "Inter", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  --nav-h: 64px;
+  --radius: 14px;
+  --radius-sm: 8px;
+  --radius-lg: 20px;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-h) + 24px); }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  line-height: 1.65;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  font-size: 16px;
+}
+::selection { background: var(--accent-dim); color: var(--accent2); }
+a { color: var(--accent); text-decoration: none; transition: color .2s; }
+a:hover { color: var(--accent2); }
+img, svg { display: block; max-width: 100%; }
+button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+ul, ol { list-style: none; }
+
+/* —— Background —— */
+.bg-layer {
+  position: fixed; inset: 0; z-index: -2; pointer-events: none;
+  background:
+    radial-gradient(ellipse 80% 50% at 85% -10%, rgba(56,189,248,.08), transparent 55%),
+    radial-gradient(ellipse 60% 40% at -5% 60%, rgba(167,139,250,.06), transparent 50%),
+    radial-gradient(ellipse 50% 30% at 50% 100%, rgba(56,189,248,.04), transparent 50%),
+    var(--bg);
+}
+.bg-grid {
+  position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background-image:
+    linear-gradient(rgba(140,180,220,.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(140,180,220,.03) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse at 50% 20%, #000 20%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse at 50% 20%, #000 20%, transparent 75%);
+}
+#particles { position: fixed; inset: 0; z-index: -1; pointer-events: none; }
+
+/* —— Typography —— */
+h1, h2, h3, h4 { font-weight: 650; letter-spacing: -.03em; line-height: 1.15; color: var(--text); }
+h2 {
+  font-size: clamp(1.75rem, 3.5vw, 2.35rem);
+  margin-bottom: 12px;
+  display: flex; align-items: center; gap: 16px;
+}
+h2 .sec-num {
+  font-family: var(--mono); font-size: .7rem; font-weight: 500;
+  color: var(--accent); letter-spacing: .08em;
+  padding: 4px 10px; border: 1px solid rgba(56,189,248,.25);
+  border-radius: 999px; background: var(--accent-dim);
+  flex-shrink: 0;
+}
+h2::after {
+  content: ""; flex: 1; max-width: 200px; height: 1px;
+  background: linear-gradient(90deg, var(--border2), transparent);
+}
+.sub {
+  color: var(--muted); max-width: 520px; margin-bottom: 40px;
+  font-size: .95rem;
+}
+.mono { font-family: var(--mono); }
+.label {
+  font-family: var(--mono); font-size: .72rem; font-weight: 500;
+  letter-spacing: .1em; text-transform: uppercase; color: var(--accent);
+}
+
+/* —— Layout —— */
+.container { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
+section { padding: 100px 0; position: relative; }
+@media (max-width: 768px) { section { padding: 72px 0; } }
+
+/* —— Nav —— */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  height: var(--nav-h);
+  transition: background .3s, border-color .3s, backdrop-filter .3s;
+}
+nav.scrolled {
+  background: rgba(8,11,16,.82);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  border-bottom: 1px solid var(--border);
+}
+.nav-inner {
+  max-width: 1140px; margin: 0 auto; padding: 0 24px;
+  height: 100%; display: flex; align-items: center; justify-content: space-between;
+}
+.logo {
+  font-weight: 800; font-size: 1.05rem; color: var(--text);
+  letter-spacing: -.02em; display: flex; align-items: center; gap: 2px;
+}
+.logo span { color: var(--accent); animation: blink 1.4s steps(2) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+.nav-links {
+  display: flex; align-items: center; gap: 2px;
+  padding: 4px; border-radius: 999px;
+  border: 1px solid var(--border); background: rgba(255,255,255,.02);
+}
+.nav-links a {
+  display: flex; align-items: center; gap: 6px;
+  padding: 7px 14px; border-radius: 999px;
+  color: var(--muted); font-size: .82rem; font-weight: 500;
+  transition: color .2s, background .2s;
+  position: relative; z-index: 1;
+}
+.nav-links a .n {
+  font-family: var(--mono); font-size: .65rem; color: var(--dim);
+  transition: color .2s;
+}
+.nav-links a:hover, .nav-links a.active { color: var(--text); }
+.nav-links a.active .n, .nav-links a:hover .n { color: var(--accent); }
+#nav-ind {
+  position: absolute; left: 0; top: 4px; height: calc(100% - 8px);
+  border-radius: 999px; background: var(--accent-dim);
+  box-shadow: inset 0 0 0 1px rgba(56,189,248,.3);
+  transition: transform .35s var(--ease), width .35s var(--ease), opacity .2s;
+  opacity: 0; pointer-events: none;
+}
+.nav-links { position: relative; }
+#scroll-prog {
+  position: absolute; left: 0; bottom: 0; height: 1.5px; width: 100%;
+  transform: scaleX(0); transform-origin: left;
+  background: linear-gradient(90deg, var(--accent), var(--violet));
+  transition: transform .1s linear;
+}
+.hamburger {
+  display: none; flex-direction: column; gap: 5px;
+  padding: 8px; z-index: 2;
+}
+.hamburger span {
+  width: 22px; height: 2px; background: var(--text);
+  border-radius: 2px; transition: .3s var(--ease);
+}
+.hamburger[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.hamburger[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.hamburger[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+.scrim {
+  position: fixed; inset: 0; background: rgba(0,0,0,.55);
+  opacity: 0; pointer-events: none; transition: opacity .3s; z-index: 99;
+}
+.scrim.on { opacity: 1; pointer-events: auto; }
+@media (max-width: 900px) {
+  .nav-links {
+    position: fixed; top: 0; right: 0; height: 100dvh; width: min(290px, 82vw);
+    flex-direction: column; align-items: stretch; gap: 2px;
+    padding: 80px 18px 24px;
+    background: rgba(12,16,23,.97); backdrop-filter: blur(20px);
+    border: none; border-left: 1px solid var(--border); border-radius: 0;
+    transform: translateX(105%); transition: transform .35s var(--ease); z-index: 1;
+  }
+  .nav-links.open { transform: none; }
+  .nav-links a { font-size: 1rem; padding: 12px 14px; border-radius: 10px; }
+  .nav-links a.active { background: var(--accent-dim); }
+  #nav-ind { display: none; }
+  .hamburger { display: flex; }
+}
+
+/* —— Buttons —— */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 11px 20px; border-radius: 10px; font-weight: 600; font-size: .88rem;
+  border: 1px solid var(--border2); color: var(--text);
+  background: rgba(255,255,255,.03);
+  transition: transform .2s var(--ease), background .2s, border-color .2s, box-shadow .2s, color .2s;
+  white-space: nowrap;
+}
+.btn:hover {
+  border-color: rgba(56,189,248,.4); color: var(--accent2);
+  transform: translateY(-1px);
+}
+.btn:active { transform: scale(.97); }
+.btn-primary {
+  background: linear-gradient(135deg, #38bdf8, #0ea5e9);
+  color: #041018; border-color: transparent;
+  box-shadow: 0 6px 24px -6px rgba(56,189,248,.5);
+}
+.btn-primary:hover {
+  color: #041018; box-shadow: 0 10px 28px -4px rgba(56,189,248,.65);
+}
+.btn-sm { padding: 7px 13px; font-size: .8rem; border-radius: 8px; }
+.btn-ghost { background: transparent; border-color: transparent; color: var(--muted); }
+.btn-ghost:hover { color: var(--accent2); background: var(--accent-dim); }
+.btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+
+/* —— Cards —— */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  transition: border-color .25s, transform .25s var(--ease), box-shadow .25s;
+  position: relative;
+}
+.card:hover {
+  border-color: rgba(56,189,248,.28);
+  transform: translateY(-2px);
+  box-shadow: 0 16px 40px -20px rgba(0,0,0,.5);
+}
+.pill {
+  font-size: .7rem; padding: 3px 10px; border-radius: 999px;
+  background: var(--accent-dim); color: var(--accent2);
+  border: 1px solid rgba(56,189,248,.18); font-weight: 500;
+}
+.tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+
+/* —— Reveal —— */
+.js .rv { opacity: 0; transform: translateY(16px); transition: opacity .65s var(--ease-out), transform .65s var(--ease-out); }
+.js .rv.in { opacity: 1; transform: none; }
+.js .rv-d1 { transition-delay: .06s; }
+.js .rv-d2 { transition-delay: .12s; }
+.js .rv-d3 { transition-delay: .18s; }
+.js .rv-d4 { transition-delay: .24s; }
+
+/* ========== HERO ========== */
+.hero {
+  min-height: 100vh; display: flex; align-items: center;
+  padding: 120px 0 60px; position: relative; overflow: hidden;
+}
+.hero-grid {
+  display: grid; grid-template-columns: 1.1fr .9fr;
+  gap: 48px; align-items: center; width: 100%;
+}
+.hero-status {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-family: var(--mono); font-size: .78rem; color: var(--accent);
+  padding: 6px 14px; border-radius: 999px;
+  border: 1px solid rgba(56,189,248,.22); background: var(--accent-dim);
+  margin-bottom: 20px;
+}
+.hero-status .dot {
+  width: 7px; height: 7px; border-radius: 50%; background: var(--success);
+  box-shadow: 0 0 0 3px rgba(52,211,153,.2);
+  animation: pulse-dot 2.2s ease-in-out infinite;
+}
+@keyframes pulse-dot { 50% { opacity: .4; box-shadow: 0 0 0 5px rgba(52,211,153,.08); } }
+.hero h1 {
+  font-size: clamp(2.8rem, 7vw, 4.8rem);
+  letter-spacing: -.04em; line-height: 1.05;
+  background: linear-gradient(135deg, #fff 0%, #e0f2fe 45%, #7dd3fc 75%, #c4b5fd 100%);
+  background-size: 200% 200%;
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: grad 10s ease infinite;
+}
+@keyframes grad { 0%,100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+.hero h1 span { display: block; }
+.hero-legal {
+  font-family: var(--mono); font-size: .75rem; color: var(--dim);
+  margin-top: 10px; display: flex; align-items: center; gap: 8px;
+}
+.hero-legal::before {
+  content: ""; width: 5px; height: 5px; border-radius: 50%;
+  background: var(--violet); box-shadow: 0 0 0 3px var(--violet-dim);
+}
+.hero-legal strong { color: var(--muted); font-weight: 500; }
+.hero-role {
+  margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--border);
+  font-size: 1.05rem; color: var(--text); font-weight: 500;
+  display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center;
+}
+.hero-role .sep { color: var(--dim); }
+.hero-intro {
+  margin-top: 16px; color: var(--muted); max-width: 480px;
+  font-size: .95rem; line-height: 1.7;
+}
+/* Hero visual */
+.hero-viz {
+  position: relative; width: 100%; max-width: 420px; justify-self: end;
+  aspect-ratio: 1; display: flex; align-items: center; justify-content: center;
+}
+.hero-viz svg { width: 100%; height: auto; overflow: visible; }
+.ring-spin { transform-origin: 200px 200px; animation: spin 80s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.flow-line { stroke-dasharray: 4 8; animation: flow 2.8s linear infinite; }
+@keyframes flow { to { stroke-dashoffset: -48; } }
+.node-pulse { animation: np 3s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.node-pulse:nth-of-type(2n) { animation-delay: 1s; }
+.node-pulse:nth-of-type(3n) { animation-delay: 2s; }
+@keyframes np { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: .45; transform: scale(.65); } }
+.fchip {
+  position: absolute; font: 500 .68rem var(--mono);
+  padding: 5px 10px; border-radius: 7px;
+  background: rgba(10,14,20,.85); border: 1px solid rgba(56,189,248,.25);
+  color: var(--accent2); backdrop-filter: blur(8px);
+  white-space: nowrap; animation: float 5s ease-in-out infinite alternate;
+  box-shadow: 0 4px 16px -4px rgba(56,189,248,.2);
+}
+.fchip.c1 { left: -4%; top: 12%; }
+.fchip.c2 { right: -6%; top: 42%; animation-delay: -1.6s; }
+.fchip.c3 { left: 8%; bottom: 10%; animation-delay: -3.2s; }
+@keyframes float { to { transform: translateY(-8px); } }
+@media (max-width: 960px) {
+  .hero-grid { grid-template-columns: 1fr; gap: 36px; }
+  .hero-viz { max-width: 300px; justify-self: center; order: -1; }
+  .hero { padding-top: 100px; }
+}
+
+/* Status strip */
+.status-strip {
+  display: flex; flex-wrap: wrap; gap: 12px 28px;
+  padding: 16px 22px; margin-top: 48px;
+  border: 1px solid var(--border); border-radius: 12px;
+  background: rgba(255,255,255,.02);
+}
+.status-item {
+  display: flex; align-items: center; gap: 10px;
+  font-size: .82rem; color: var(--muted);
+}
+.status-item .si {
+  width: 6px; height: 6px; border-radius: 50%; background: var(--accent);
+  flex-shrink: 0;
+}
+.status-item strong { color: var(--text); font-weight: 600; }
+
+/* ========== STATS ========== */
+.stats-section { padding: 0 0 40px; }
+.stats-row {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;
+}
+.stat-card {
+  padding: 22px 20px; border-radius: var(--radius);
+  border: 1px solid var(--border); background: var(--surface);
+  text-align: left; transition: border-color .25s;
+}
+.stat-card:hover { border-color: rgba(56,189,248,.3); }
+.stat-card .num {
+  font-family: var(--mono); font-size: 2.2rem; font-weight: 650;
+  letter-spacing: -.04em; line-height: 1;
+  background: linear-gradient(180deg, var(--accent2), var(--violet));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.stat-card p { margin-top: 10px; font-size: .8rem; color: var(--muted); line-height: 1.45; }
+@media (max-width: 800px) { .stats-row { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 420px) { .stats-row { grid-template-columns: 1fr; } }
+
+/* ========== ABOUT ========== */
+.about-grid {
+  display: grid; grid-template-columns: 1.2fr 1fr; gap: 24px;
+}
+.about-who { padding: 28px; }
+.about-who h3 { font-size: 1.05rem; margin-bottom: 12px; color: var(--text); }
+.about-who p { color: var(--muted); font-size: .95rem; }
+.edu-block {
+  padding: 22px; border-left: 2px solid var(--accent);
+  border-radius: 4px 14px 14px 4px; background: var(--surface);
+  border-top: 1px solid var(--border); border-right: 1px solid var(--border); border-bottom: 1px solid var(--border);
+}
+.edu-block .label { margin-bottom: 8px; display: block; }
+.edu-block h3 { font-size: 1.05rem; margin-bottom: 4px; }
+.edu-block .school { color: var(--muted); font-size: .9rem; }
+.edu-block .meta {
+  margin-top: 12px; font-family: var(--mono); font-size: .75rem; color: var(--violet);
+  display: flex; flex-wrap: wrap; gap: 12px;
+}
+/* Journey timeline */
+.journey { margin-top: 48px; }
+.journey h3 {
+  font-size: 1rem; margin-bottom: 24px;
+  display: flex; align-items: center; gap: 10px;
+}
+.journey h3::before {
+  content: ""; width: 8px; height: 8px; border-radius: 50%;
+  background: var(--accent); box-shadow: 0 0 0 4px var(--accent-dim);
+}
+.tl {
+  position: relative; display: grid; gap: 0;
+  padding-left: 28px;
+}
+.tl::before {
+  content: ""; position: absolute; left: 5px; top: 8px; bottom: 8px; width: 1px;
+  background: linear-gradient(var(--accent), var(--violet), transparent);
+}
+.tl-item {
+  position: relative; padding: 14px 0 14px 20px;
+  border-bottom: 1px solid var(--border);
+}
+.tl-item:last-child { border-bottom: none; }
+.tl-item::before {
+  content: ""; position: absolute; left: -26px; top: 20px;
+  width: 9px; height: 9px; border-radius: 50%;
+  background: var(--bg); border: 2px solid var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-dim);
+}
+.tl-item .tl-label {
+  font-family: var(--mono); font-size: .7rem; color: var(--accent);
+  margin-bottom: 4px; letter-spacing: .04em;
+}
+.tl-item h4 { font-size: .95rem; font-weight: 600; margin-bottom: 2px; }
+.tl-item p { font-size: .85rem; color: var(--muted); }
+@media (max-width: 800px) {
+  .about-grid { grid-template-columns: 1fr; }
+}
+
+/* ========== CAPABILITIES ========== */
+.cap-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px;
+}
+.cap-card {
+  padding: 20px; border-radius: var(--radius);
+  border: 1px solid var(--border); background: var(--surface);
+  transition: border-color .25s, transform .25s var(--ease), background .25s;
+}
+.cap-card:hover {
+  border-color: rgba(56,189,248,.3);
+  transform: translateY(-2px);
+  background: var(--surface2);
+}
+.cap-icon {
+  width: 36px; height: 36px; border-radius: 9px;
+  display: grid; place-items: center;
+  background: var(--accent-dim); border: 1px solid rgba(56,189,248,.2);
+  margin-bottom: 14px; color: var(--accent);
+}
+.cap-icon svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 1.6; }
+.cap-card h3 { font-size: .95rem; margin-bottom: 6px; }
+.cap-card p { font-size: .82rem; color: var(--muted); line-height: 1.5; margin-bottom: 12px; }
+.cap-tools { display: flex; flex-wrap: wrap; gap: 5px; }
+.cap-tools span {
+  font-size: .68rem; padding: 2px 8px; border-radius: 5px;
+  background: rgba(255,255,255,.04); border: 1px solid var(--border);
+  color: var(--dim); font-family: var(--mono);
+}
+@media (max-width: 900px) { .cap-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 520px) { .cap-grid { grid-template-columns: 1fr; } }
+
+/* ========== ARSENAL ========== */
+.arsenal {
+  display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px;
+}
+.arsenal-cat {
+  padding: 20px 16px; border-radius: var(--radius);
+  border: 1px solid var(--border); background: var(--surface);
+  transition: border-color .25s;
+}
+.arsenal-cat:hover { border-color: rgba(56,189,248,.25); }
+.arsenal-cat h3 {
+  font-family: var(--mono); font-size: .7rem; font-weight: 600;
+  letter-spacing: .1em; text-transform: uppercase; color: var(--accent);
+  margin-bottom: 14px; display: flex; align-items: center; gap: 8px;
+}
+.arsenal-cat h3::after {
+  content: attr(data-count); margin-left: auto;
+  color: var(--dim); font-weight: 500; letter-spacing: 0;
+}
+.arsenal-cat .chips { display: flex; flex-direction: column; gap: 6px; }
+.chip {
+  display: flex; align-items: center; gap: 8px;
+  padding: 7px 10px; border-radius: 8px;
+  font-size: .82rem; background: rgba(255,255,255,.03);
+  border: 1px solid transparent; transition: .2s;
+  color: var(--muted);
+}
+.chip::before {
+  content: ""; width: 4px; height: 4px; border-radius: 50%;
+  background: var(--dim); flex-shrink: 0; transition: .2s;
+}
+.chip:hover {
+  border-color: rgba(56,189,248,.3); color: var(--accent2);
+  background: var(--accent-dim);
+}
+.chip:hover::before { background: var(--accent); box-shadow: 0 0 6px var(--accent); }
+@media (max-width: 1000px) { .arsenal { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 640px) { .arsenal { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 400px) { .arsenal { grid-template-columns: 1fr; } }
+
+/* ========== PROJECTS ========== */
+.proj-filters {
+  display: inline-flex; gap: 4px; padding: 4px;
+  border-radius: 999px; border: 1px solid var(--border);
+  background: var(--surface); margin-bottom: 28px; flex-wrap: wrap;
+}
+.fbtn {
+  padding: 7px 16px; border-radius: 999px; font-size: .82rem;
+  color: var(--muted); transition: .2s; font-weight: 500;
+}
+.fbtn:hover { color: var(--text); }
+.fbtn.active {
+  background: var(--accent-dim); color: var(--accent2);
+  box-shadow: inset 0 0 0 1px rgba(56,189,248,.3);
+}
+
+/* Featured */
+.featured {
+  display: grid; grid-template-columns: 1.15fr .85fr; gap: 0;
+  border: 1px solid var(--border); border-radius: var(--radius-lg);
+  overflow: hidden; background: var(--surface);
+  margin-bottom: 20px;
+  transition: border-color .3s, box-shadow .3s;
+}
+.featured:hover {
+  border-color: rgba(56,189,248,.3);
+  box-shadow: 0 24px 60px -28px rgba(56,189,248,.2);
+}
+.feat-body { padding: 36px 32px; display: flex; flex-direction: column; }
+.feat-label {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: var(--mono); font-size: .72rem; color: var(--accent);
+  margin-bottom: 12px;
+}
+.feat-label i {
+  width: 6px; height: 6px; border-radius: 50%; background: var(--accent);
+}
+.feat-body h3 { font-size: clamp(1.4rem, 2.5vw, 1.85rem); margin-bottom: 12px; }
+.feat-body .desc { color: var(--muted); font-size: .93rem; line-height: 1.7; margin-bottom: 16px; }
+.feat-meta { display: grid; gap: 12px; margin: 16px 0; }
+.feat-meta-row {
+  display: grid; grid-template-columns: 90px 1fr; gap: 12px;
+  font-size: .85rem;
+}
+.feat-meta-row .k {
+  font-family: var(--mono); font-size: .72rem; color: var(--dim);
+  text-transform: uppercase; letter-spacing: .04em; padding-top: 2px;
+}
+.feat-meta-row .v { color: var(--muted); }
+.feat-arch {
+  background: var(--bg2); border-left: 1px solid var(--border);
+  padding: 28px 24px; display: flex; flex-direction: column;
+  justify-content: center; gap: 0;
+}
+.arch-title {
+  font-family: var(--mono); font-size: .7rem; color: var(--dim);
+  letter-spacing: .08em; text-transform: uppercase; margin-bottom: 16px;
+}
+.arch-flow { display: flex; flex-direction: column; gap: 0; }
+.arch-step {
+  display: flex; align-items: center; gap: 12px;
+  padding: 8px 0; position: relative;
+}
+.arch-step .as-num {
+  width: 28px; height: 28px; border-radius: 50%;
+  display: grid; place-items: center;
+  font-family: var(--mono); font-size: .7rem; font-weight: 600;
+  background: var(--accent-dim); color: var(--accent);
+  border: 1px solid rgba(56,189,248,.25); flex-shrink: 0;
+  z-index: 1;
+}
+.arch-step .as-label { font-size: .85rem; color: var(--text); font-weight: 500; }
+.arch-step:not(:last-child)::after {
+  content: ""; position: absolute; left: 13px; top: 36px;
+  width: 1px; height: calc(100% - 20px);
+  background: linear-gradient(var(--accent), transparent);
+  opacity: .4;
+}
+.arch-step:nth-child(1) .as-num { animation: arch-pulse 3s ease-in-out infinite; }
+.arch-step:nth-child(2) .as-num { animation: arch-pulse 3s ease-in-out 0.4s infinite; }
+.arch-step:nth-child(3) .as-num { animation: arch-pulse 3s ease-in-out 0.8s infinite; }
+.arch-step:nth-child(4) .as-num { animation: arch-pulse 3s ease-in-out 1.2s infinite; }
+.arch-step:nth-child(5) .as-num { animation: arch-pulse 3s ease-in-out 1.6s infinite; }
+.arch-step:nth-child(6) .as-num { animation: arch-pulse 3s ease-in-out 2s infinite; }
+@keyframes arch-pulse {
+  0%,100% { box-shadow: 0 0 0 0 var(--accent-glow); }
+  50% { box-shadow: 0 0 0 6px transparent; }
+}
+@media (max-width: 860px) {
+  .featured { grid-template-columns: 1fr; }
+  .feat-arch { border-left: none; border-top: 1px solid var(--border); }
+}
+
+/* Secondary projects */
+.proj-grid {
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px;
+}
+.proj-card {
+  padding: 0; overflow: hidden; cursor: pointer;
+  display: flex; flex-direction: column;
+}
+.proj-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.proj-viz {
+  height: 100px; background:
+    linear-gradient(rgba(56,189,248,.04) 1px, transparent 1px) 0 0 / 14px 14px,
+    linear-gradient(90deg, rgba(56,189,248,.04) 1px, transparent 1px) 0 0 / 14px 14px,
+    linear-gradient(135deg, rgba(56,189,248,.08), rgba(167,139,250,.06));
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  position: relative;
+}
+.proj-viz svg {
+  height: 64px; width: auto; stroke: var(--accent); fill: none;
+  stroke-width: 1.3; opacity: .85; transition: transform .4s var(--ease);
+}
+.proj-card:hover .proj-viz svg { transform: scale(1.06); }
+.proj-num {
+  position: absolute; top: 10px; right: 12px;
+  font: 600 .68rem var(--mono); color: var(--dim);
+  background: rgba(8,11,16,.6); border: 1px solid var(--border);
+  padding: 2px 8px; border-radius: 999px;
+}
+.proj-body { padding: 20px 22px 22px; flex: 1; display: flex; flex-direction: column; }
+.proj-cat {
+  display: flex; align-items: center; gap: 7px;
+  font-size: .75rem; color: var(--muted); margin-bottom: 8px;
+}
+.proj-cat i { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+.proj-cat.web i { background: var(--violet); }
+.proj-body h3 { font-size: 1.1rem; margin-bottom: 8px; }
+.proj-body .desc {
+  font-size: .88rem; color: var(--muted); line-height: 1.55;
+  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+  flex: 1;
+}
+.proj-footer {
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border);
+}
+.proj-footer .view-hint {
+  margin-left: auto; font-size: .75rem; color: var(--dim);
+  transition: color .2s;
+}
+.proj-card:hover .view-hint { color: var(--accent2); }
+.hidden-card { display: none !important; }
+@media (min-width: 641px) { .proj-grid .proj-card:last-child:nth-child(odd) { grid-column: 1 / -1; } }
+.pop { animation: pop .4s var(--ease); }
+@keyframes pop { from { opacity: 0; transform: scale(.97) translateY(6px); } }
+@media (max-width: 640px) { .proj-grid { grid-template-columns: 1fr; } }
+
+/* ========== LABS ========== */
+.labs-list { display: grid; gap: 16px; }
+.lab-card {
+  border: 1px solid var(--border); border-radius: var(--radius);
+  background: var(--surface); overflow: hidden;
+  transition: border-color .25s;
+}
+.lab-card:hover { border-color: rgba(56,189,248,.28); }
+.lab-head {
+  padding: 22px 24px 12px; display: flex; flex-wrap: wrap;
+  align-items: flex-start; justify-content: space-between; gap: 12px;
+}
+.lab-head h3 { font-size: 1.1rem; }
+.lab-meta {
+  display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
+  margin-top: 8px; font: 500 .7rem var(--mono); color: var(--muted);
+}
+.lab-meta > * {
+  padding: 3px 9px; border-radius: 5px; border: 1px solid var(--border);
+}
+.lab-meta .lg { border: 0; padding: 3px 0; color: var(--accent); }
+.lab-meta .cve {
+  color: #c4b5fd; border-color: rgba(167,139,250,.35); background: var(--violet-dim);
+}
+.lab-meta .st {
+  color: var(--accent2); border-color: rgba(56,189,248,.25);
+  display: flex; align-items: center; gap: 6px;
+}
+.lab-meta .st.ip { color: var(--amber); border-color: rgba(251,191,36,.3); }
+.lab-meta .st::before {
+  content: ""; width: 5px; height: 5px; border-radius: 50%; background: currentColor;
+}
+.lab-pipeline {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  border-top: 1px solid var(--border);
+}
+.lab-pipeline > div {
+  padding: 16px 20px; border-right: 1px solid var(--border);
+  transition: background .2s;
+}
+.lab-pipeline > div:last-child { border-right: 0; }
+.lab-pipeline > div:hover { background: rgba(56,189,248,.03); }
+.lab-pipeline b {
+  display: block; font-family: var(--mono); font-size: .68rem;
+  color: var(--accent); font-weight: 600; margin-bottom: 4px;
+  letter-spacing: .04em;
+}
+.lab-pipeline p { font-size: .85rem; color: var(--muted); line-height: 1.45; }
+.lab-foot {
+  display: flex; justify-content: space-between; align-items: center;
+  gap: 12px; flex-wrap: wrap; padding: 12px 24px;
+  border-top: 1px solid var(--border); background: rgba(0,0,0,.15);
+}
+@media (max-width: 720px) {
+  .lab-pipeline { grid-template-columns: 1fr 1fr; }
+  .lab-pipeline > div:nth-child(2) { border-right: 0; }
+  .lab-pipeline > div:nth-child(1),
+  .lab-pipeline > div:nth-child(2) { border-bottom: 1px solid var(--border); }
+}
+@media (max-width: 420px) {
+  .lab-pipeline { grid-template-columns: 1fr; }
+  .lab-pipeline > div { border-right: 0; border-bottom: 1px solid var(--border); }
+  .lab-pipeline > div:last-child { border-bottom: 0; }
+}
+
+/* ========== CERTS ========== */
+.certs-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+.certs-grid .cert-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.cert-card {
+  display: flex; gap: 20px; align-items: center; padding: 24px;
+  overflow: hidden; position: relative;
+}
+.cert-card::before {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(115deg, transparent 30%, rgba(255,255,255,.04) 45%, transparent 60%);
+  transform: translateX(-100%); transition: transform .7s var(--ease); pointer-events: none;
+}
+.cert-card:hover::before { transform: none; }
+.seal {
+  flex: none; width: 56px; height: 56px;
+  transition: transform .4s var(--ease);
+}
+.cert-card:hover .seal { transform: scale(1.06) rotate(-3deg); }
+.cert-info { min-width: 0; border-left: 1px dashed rgba(255,255,255,.1); padding-left: 20px; }
+.cert-info .issuer { font-size: .8rem; color: var(--violet); font-weight: 600; margin-bottom: 4px; }
+.cert-info h3 { font-size: 1.1rem; margin-bottom: 10px; }
+.cid-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.cid {
+  font-family: var(--mono); font-size: .72rem; color: var(--muted);
+  padding: 4px 10px; border: 1px dashed var(--border); border-radius: 7px;
+}
+@media (max-width: 700px) { .certs-grid { grid-template-columns: 1fr; } }
+
+/* ========== RESUME CTA ========== */
+.resume-cta {
+  padding: 48px 40px; border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  background:
+    linear-gradient(135deg, rgba(56,189,248,.06), transparent 50%),
+    var(--surface);
+  text-align: center;
+  display: flex; flex-direction: column; align-items: center;
+}
+.resume-cta h2 { justify-content: center; }
+.resume-cta h2::after { display: none; }
+.resume-cta .sub { margin: 0 auto 28px; text-align: center; }
+@media (max-width: 500px) { .resume-cta { padding: 36px 20px; } }
+
+/* ========== CONTACT ========== */
+.contact-wrap {
+  display: grid; grid-template-columns: 1fr 1.1fr; gap: 0;
+  border: 1px solid var(--border); border-radius: var(--radius-lg);
+  overflow: hidden; background: var(--surface);
+}
+.contact-left {
+  padding: clamp(28px, 4vw, 48px);
+  background: linear-gradient(160deg, rgba(56,189,248,.07), transparent 55%);
+  border-right: 1px solid var(--border);
+}
+.contact-left .cta {
+  font-size: clamp(1.6rem, 3.5vw, 2.4rem); margin-bottom: 10px;
+  letter-spacing: -.03em;
+}
+.contact-left .cta::after { display: none; }
+.contact-left > .desc {
+  color: var(--muted); font-size: .95rem; margin-bottom: 28px;
+  display: flex; align-items: flex-start; gap: 10px;
+}
+.contact-left > .desc::before {
+  content: ""; width: 7px; height: 7px; border-radius: 50%;
+  background: var(--accent); margin-top: 7px; flex-shrink: 0;
+  box-shadow: 0 0 0 3px var(--accent-dim);
+  animation: pulse-dot 2.2s ease-in-out infinite;
+}
+.clist { display: grid; gap: 10px; }
+.crow {
+  display: flex; align-items: center; gap: 12px;
+  padding: 12px 14px; border-radius: 12px;
+  border: 1px solid var(--border); background: rgba(0,0,0,.2);
+  color: var(--text); transition: .25s var(--ease);
+}
+.crow:hover {
+  border-color: rgba(56,189,248,.35); background: var(--accent-dim);
+  transform: translateX(3px); color: var(--text);
+}
+.ico {
+  flex: none; width: 36px; height: 36px; border-radius: 9px;
+  display: grid; place-items: center;
+  background: var(--accent-dim); color: var(--accent);
+  font-family: var(--mono); font-size: .75rem; font-weight: 600;
+}
+.crow .t { flex: 1; min-width: 0; overflow-wrap: anywhere; font-size: .9rem; }
+.contact-form-wrap { padding: clamp(28px, 4vw, 40px); background: var(--bg2); }
+form { display: flex; flex-direction: column; gap: 14px; }
+label { font-size: .8rem; font-weight: 500; display: block; margin-bottom: 5px; color: var(--muted); }
+input, textarea {
+  width: 100%; background: rgba(0,0,0,.3); border: 1px solid var(--border);
+  color: var(--text); padding: 12px 14px; border-radius: 10px;
+  font-family: inherit; font-size: .9rem;
+  transition: border-color .2s, box-shadow .2s; resize: vertical;
+}
+input:focus, textarea:focus {
+  outline: none; border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-dim);
+}
+input[aria-invalid="true"], textarea[aria-invalid="true"] { border-color: #f87171; }
+.err { color: #fca5a5; font-size: .75rem; min-height: 0; margin-top: 4px; }
+.status-msg {
+  font-size: .85rem; padding: 12px 14px; border-radius: 10px;
+  border: 1px solid var(--border); color: var(--muted); background: rgba(255,255,255,.02);
+}
+.status-msg.ok { border-color: rgba(56,189,248,.35); background: var(--accent-dim); color: var(--text); }
+.status-msg.bad { border-color: rgba(248,113,113,.4); background: rgba(248,113,113,.08); color: #fecaca; }
+@keyframes shake { 25% { translate: -4px 0; } 75% { translate: 4px 0; } }
+.shake { animation: shake .3s; }
+@media (max-width: 800px) {
+  .contact-wrap { grid-template-columns: 1fr; }
+  .contact-left { border-right: none; border-bottom: 1px solid var(--border); }
+}
+
+/* ========== FOOTER ========== */
+footer {
+  border-top: 1px solid var(--border); padding: 32px 0;
+  text-align: center; color: var(--dim); font-size: .82rem;
+}
+
+/* ========== MODAL ========== */
+.modal {
+  position: fixed; inset: 0; z-index: 200;
+  display: flex; align-items: center; justify-content: center; padding: 20px;
+}
+.modal[hidden] { display: none; }
+.m-back {
+  position: absolute; inset: 0; background: rgba(3,5,8,.65);
+  backdrop-filter: blur(8px); opacity: 0; transition: opacity .25s;
+}
+.m-panel {
+  position: relative; width: min(620px, 100%);
+  max-height: calc(100dvh - 40px); overflow: auto;
+  background: linear-gradient(180deg, #121820, #0c1017);
+  border: 1px solid var(--border); border-radius: 18px;
+  padding: 32px; box-shadow: 0 40px 80px -24px #000;
+  opacity: 0; transform: translateY(14px) scale(.98);
+  transition: opacity .28s var(--ease), transform .28s var(--ease);
+}
+.modal.open .m-back, .modal.open .m-panel { opacity: 1; transform: none; }
+.m-x {
+  position: absolute; top: 12px; right: 12px;
+  width: 36px; height: 36px; border-radius: 50%;
+  border: 1px solid var(--border); background: var(--surface);
+  color: var(--text); font-size: 1.2rem; transition: .2s;
+  display: grid; place-items: center;
+}
+.m-x:hover { border-color: var(--accent); color: var(--accent); }
+.m-panel h3 { font-size: 1.45rem; margin: 4px 36px 12px 0; }
+.m-panel .desc { font-size: .95rem; color: #a8b8c8; line-height: 1.65; }
+.m-meta { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--border); }
+.m-meta .mk {
+  font-family: var(--mono); font-size: .7rem; color: var(--dim);
+  letter-spacing: .06em; text-transform: uppercase; margin-bottom: 10px;
+}
+
+/* ========== UTILS ========== */
+#backTop {
+  position: fixed; bottom: calc(20px + env(safe-area-inset-bottom, 0px)); right: 20px;
+  width: 42px; height: 42px; border-radius: 50%;
+  background: rgba(12,16,23,.85); backdrop-filter: blur(10px);
+  border: 1px solid var(--border); color: var(--accent);
+  display: grid; place-items: center; z-index: 90;
+  opacity: 0; transform: translateY(8px); pointer-events: none;
+  transition: .3s var(--ease); font-size: 1rem;
+}
+#backTop.show { opacity: 1; transform: none; pointer-events: auto; }
+#backTop:hover { border-color: var(--accent); }
+.toast {
+  position: fixed; left: 50%; bottom: 28px; transform: translate(-50%, 16px);
+  padding: 10px 18px; border-radius: 999px;
+  background: #0f1620; border: 1px solid rgba(56,189,248,.35);
+  font-size: .84rem; opacity: 0; pointer-events: none;
+  transition: .3s var(--ease); z-index: 300;
+}
+.toast.on { opacity: 1; transform: translate(-50%, 0); }
+
+/* Focus */
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible,
+.proj-card:focus-visible {
+  outline: 2px solid var(--accent); outline-offset: 3px;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important; transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .js .rv { opacity: 1; transform: none; }
+}
+</style>
+</head>
+<body>
+<div class="bg-layer" aria-hidden="true"></div>
+<div class="bg-grid" aria-hidden="true"></div>
+<canvas id="particles" aria-hidden="true"></canvas>
+
+<nav id="nav" aria-label="Primary">
+  <div class="nav-inner">
+    <a class="logo" href="#home" aria-label="Home">AK<span>_</span></a>
+    <ul class="nav-links" id="navLinks">
+      <span id="nav-ind" aria-hidden="true"></span>
+      <li><a href="#home"><span class="n">01</span> Home</a></li>
+      <li><a href="#about"><span class="n">02</span> About</a></li>
+      <li><a href="#capabilities"><span class="n">03</span> Skills</a></li>
+      <li><a href="#projects"><span class="n">04</span> Projects</a></li>
+      <li><a href="#labs"><span class="n">05</span> Labs</a></li>
+      <li><a href="#certifications"><span class="n">06</span> Certs</a></li>
+      <li><a href="#contact"><span class="n">07</span> Contact</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navLinks">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <i id="scroll-prog" aria-hidden="true"></i>
+</nav>
+<div class="scrim" id="scrim"></div>
+
+<main>
+<!-- ========== HERO ========== -->
+<section class="hero" id="home">
+  <div class="container">
+    <div class="hero-grid">
+      <div>
+        <div class="hero-status rv"><span class="dot" aria-hidden="true"></span> Available for internships</div>
+        <h1 class="rv rv-d1"><span>Arjun</span> <span>Kanagala</span></h1>
+        <p class="hero-legal rv rv-d1">Legal name: <strong>Kanagala Mahesh</strong></p>
+        <div class="hero-role rv rv-d2">
+          Penetration Tester <span class="sep">·</span> CEH Certified <span class="sep">·</span> Ethical Hacker
+        </div>
+        <p class="hero-intro rv rv-d3">B.Tech Computer Science &amp; Engineering student focused on offensive security — web application vulnerabilities, exploit development, and building tools that make security testing more reliable.</p>
+        <div class="btn-row rv rv-d4">
+          <a href="#projects" class="btn btn-primary">View Projects</a>
+          <a href="#contact" class="btn">Get In Touch</a>
+          <a href="https://github.com/Arjun-7x" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">GitHub ↗</a>
+          <a href="http://www.linkedin.com/in/arjun-7x" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">LinkedIn ↗</a>
+        </div>
+        <div class="status-strip rv rv-d4">
+          <div class="status-item"><span class="si"></span> <strong>Cybersecurity</strong> / Offensive Security</div>
+          <div class="status-item"><span class="si"></span> B.Tech CSE · 2025–2029</div>
+          <div class="status-item"><span class="si"></span> Hyderabad, India</div>
+        </div>
+      </div>
+      <div class="hero-viz rv" aria-hidden="true">
+        <span class="fchip c1">nmap -sV</span>
+        <span class="fchip c2">CVE-2011-2523</span>
+        <span class="fchip c3">Burp Suite</span>
+        <svg viewBox="0 0 400 400" fill="none">
+          <defs>
+            <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#38bdf8"/><stop offset="1" stop-color="#a78bfa"/>
+            </linearGradient>
+            <radialGradient id="r">
+              <stop offset="0" stop-color="#38bdf8" stop-opacity=".18"/>
+              <stop offset="1" stop-color="#38bdf8" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <circle cx="200" cy="200" r="190" fill="url(#r)"/>
+          <g class="ring-spin" stroke="url(#g)" stroke-opacity=".3">
+            <circle cx="200" cy="200" r="140" stroke-dasharray="2 8"/>
+            <circle cx="200" cy="200" r="95"/>
+          </g>
+          <g stroke="url(#g)" stroke-opacity=".45" stroke-width="1.2">
+            <path d="M200 200 340 200M200 200 270 321M200 200 130 321M200 200 60 200M200 200 130 79M200 200 270 79"/>
+            <path d="M340 200 270 321 130 321 60 200 130 79 270 79Z" stroke-opacity=".25"/>
+            <path d="M270 79 365 120M130 321 40 300M270 321 320 372" stroke-opacity=".28"/>
+          </g>
+          <g class="flow-line" stroke="#38bdf8" stroke-width="1.5">
+            <path d="M200 200 340 200M200 200 130 79M200 200 130 321"/>
+          </g>
+          <g fill="#0a1017" stroke="url(#g)" stroke-width="1.4">
+            <circle class="node-pulse" cx="340" cy="200" r="7"/>
+            <circle class="node-pulse" cx="270" cy="321" r="7"/>
+            <circle class="node-pulse" cx="130" cy="321" r="7"/>
+            <circle class="node-pulse" cx="60" cy="200" r="7"/>
+            <circle class="node-pulse" cx="130" cy="79" r="7"/>
+            <circle class="node-pulse" cx="270" cy="79" r="7"/>
+            <circle class="node-pulse" cx="365" cy="120" r="3.5"/>
+            <circle class="node-pulse" cx="40" cy="300" r="3.5"/>
+            <circle class="node-pulse" cx="320" cy="372" r="3.5"/>
+          </g>
+          <path d="M200 148 245 174V226L200 252 155 226V174Z" fill="#0a1017" stroke="url(#g)" stroke-width="1.8"/>
+          <rect x="186" y="200" width="28" height="22" rx="4" fill="url(#g)" fill-opacity=".85"/>
+          <path d="M191 200v-7a9 9 0 0 1 18 0v7" stroke="#38bdf8" stroke-width="2.2"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== STATS ========== -->
+<section class="stats-section" aria-label="Key statistics">
+  <div class="container">
+    <div class="stats-row">
+      <div class="stat-card rv">
+        <div class="num" data-to="49">0</div>
+        <p>Exploits documented across SQLi and Blind SQLi in the DVWA ExploitBook</p>
+      </div>
+      <div class="stat-card rv rv-d1">
+        <div class="num" data-to="18">0</div>
+        <p>PortSwigger SQL injection labs, documented with Burp Suite</p>
+      </div>
+      <div class="stat-card rv rv-d2">
+        <div class="num" data-to="9">0</div>
+        <p>DVWA vulnerability classes across Low, Medium and High tiers</p>
+      </div>
+      <div class="stat-card rv rv-d3">
+        <div class="num" data-to="4">0</div>
+        <p>Isolated VMs in the home cybersecurity lab environment</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== ABOUT ========== -->
+<section id="about">
+  <div class="container">
+    <h2 class="rv"><span class="sec-num">02</span> About</h2>
+    <p class="sub rv">Background, education, and the path into offensive security.</p>
+    <div class="about-grid">
+      <div class="card about-who rv">
+        <span class="label">Who I am</span>
+        <h3 style="margin-top:8px">Hands-on offensive security focus</h3>
+        <p style="margin-top:10px">I'm currently working through offensive security fundamentals — web application security, vulnerability assessment, and exploitation techniques like SQL injection, XSS, CSRF, and file inclusion. Most of my learning happens hands-on, through home labs and structured challenge platforms.</p>
+      </div>
+      <div class="edu-block rv rv-d1">
+        <span class="label">Education</span>
+        <h3>B.Tech, Computer Science &amp; Engineering</h3>
+        <p class="school">DRK Institute of Science and Technology, Hyderabad</p>
+        <div class="meta">
+          <span>2025 – 2029</span>
+          <span>Hyderabad, Telangana, India</span>
+        </div>
+      </div>
+    </div>
+    <div class="journey rv">
+      <h3>Security Journey</h3>
+      <div class="tl">
+        <div class="tl-item">
+          <div class="tl-label">Experience · 14 Sep – 25 Oct 2026</div>
+          <h4>Cyber Security Intern — InternNova</h4>
+          <p>Completed a 6-week internship covering vulnerability assessment and penetration testing fundamentals through weekly assigned tasks, including a Week 5 web application security assessment of testasp.vulnweb.com (an intentionally vulnerable test site).</p>
+        </div>
+        <div class="tl-item">
+          <div class="tl-label">Fundamentals</div>
+          <h4>Cybersecurity foundations &amp; networking</h4>
+          <p>Linux, networking concepts, and core security principles through structured learning paths.</p>
+        </div>
+        <div class="tl-item">
+          <div class="tl-label">Web Security</div>
+          <h4>Web application vulnerabilities</h4>
+          <p>SQL injection, XSS, CSRF, file inclusion, file upload, and brute-force techniques.</p>
+        </div>
+        <div class="tl-item">
+          <div class="tl-label">Labs</div>
+          <h4>PortSwigger · DVWA · Metasploitable2</h4>
+          <p>18 PortSwigger SQLi labs, 9 DVWA vulnerability classes with 49 documented exploits, and CVE-based exploitation on Metasploitable2.</p>
+        </div>
+        <div class="tl-item">
+          <div class="tl-label">Projects</div>
+          <h4>Tools &amp; lab environments</h4>
+          <p>Home cybersecurity lab (4-VM), PRISM prompt-injection scanner, INFRA password risk analyzer, and SPIDERLY recon platform.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== CAPABILITIES ========== -->
+<section id="capabilities">
+  <div class="container">
+    <h2 class="rv"><span class="sec-num">03</span> What I Can Do</h2>
+    <p class="sub rv">Capabilities grounded in hands-on labs, projects, and writeups.</p>
+    <div class="cap-grid">
+      <div class="cap-card rv">
+        <div class="cap-icon"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></div>
+        <h3>Web Application Security</h3>
+        <p>Identify and exploit common web vulnerabilities across controlled lab environments.</p>
+        <div class="cap-tools"><span>SQLi</span><span>XSS</span><span>CSRF</span><span>Burp Suite</span></div>
+      </div>
+      <div class="cap-card rv rv-d1">
+        <div class="cap-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/></svg></div>
+        <h3>Network Reconnaissance</h3>
+        <p>Service discovery, banner-based identification, and target enumeration — plus an async scanner of my own (SPIDERLY).</p>
+        <div class="cap-tools"><span>Nmap</span><span>Wireshark</span><span>SPIDERLY</span></div>
+      </div>
+      <div class="cap-card rv rv-d2">
+        <div class="cap-icon"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5 5L3 18l3 3 6.7-6.7a4 4 0 0 0 5-5l-2.5 2.5-2.4-.6-.6-2.4z"/></svg></div>
+        <h3>Vulnerability Assessment</h3>
+        <p>Systematic testing of DVWA and PortSwigger labs across multiple security tiers.</p>
+        <div class="cap-tools"><span>DVWA</span><span>PortSwigger</span></div>
+      </div>
+      <div class="cap-card rv">
+        <div class="cap-icon"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h10M4 17h14"/></svg></div>
+        <h3>SQL Injection Testing</h3>
+        <p>UNION-based, error-based, and blind (Boolean / time-based / OOB) injection techniques.</p>
+        <div class="cap-tools"><span>Burp Suite</span><span>SQLi</span><span>Blind SQLi</span></div>
+      </div>
+      <div class="cap-card rv rv-d1">
+        <div class="cap-icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h6"/></svg></div>
+        <h3>XSS &amp; CSRF Testing</h3>
+        <p>Cross-site scripting and request-forgery testing as part of DVWA exploit documentation.</p>
+        <div class="cap-tools"><span>XSS</span><span>CSRF</span><span>DVWA</span></div>
+      </div>
+      <div class="cap-card rv rv-d2">
+        <div class="cap-icon"><svg viewBox="0 0 24 24"><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2M7 11l5 5 5-5M12 4v12"/></svg></div>
+        <h3>Linux &amp; Lab Environments</h3>
+        <p>Kali Linux, VirtualBox multi-VM setups, and isolated network segmentation for safe practice.</p>
+        <div class="cap-tools"><span>Kali</span><span>VirtualBox</span><span>Linux</span></div>
+      </div>
+      <div class="cap-card rv">
+        <div class="cap-icon"><svg viewBox="0 0 24 24"><path d="m8 8-5 4 5 4M16 8l5 4-5 4M14 5l-4 14"/></svg></div>
+        <h3>Security Tool Development</h3>
+        <p>Building detection and analysis tools — prompt-injection scanners, password risk analyzers, and recon platforms.</p>
+        <div class="cap-tools"><span>Python</span><span>Flask</span><span>FastAPI</span><span>APIs</span></div>
+      </div>
+      <div class="cap-card rv rv-d1">
+        <div class="cap-icon"><svg viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/><circle cx="12" cy="12" r="4"/></svg></div>
+        <h3>Exploitation Practice</h3>
+        <p>Metasploit modules, command execution, file inclusion, and documented CVE exploitation.</p>
+        <div class="cap-tools"><span>Metasploit</span><span>CVE-2011-2523</span></div>
+      </div>
+      <div class="cap-card rv rv-d2">
+        <div class="cap-icon"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></div>
+        <h3>Security Documentation</h3>
+        <p>Structured writeups, exploit diaries, and navigable lab documentation sites.</p>
+        <div class="cap-tools"><span>Writeups</span><span>GitHub</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== ARSENAL ========== -->
+<section id="skills">
+  <div class="container">
+    <h2 class="rv"><span class="sec-num">03</span> Security Arsenal</h2>
+    <p class="sub rv">Tools and techniques organized by practice area.</p>
+    <div class="arsenal">
+      <div class="arsenal-cat rv">
+        <h3 data-count="02">Recon</h3>
+        <div class="chips">
+          <span class="chip">Nmap</span>
+          <span class="chip">Wireshark</span>
+        </div>
+      </div>
+      <div class="arsenal-cat rv rv-d1">
+        <h3 data-count="06">Web</h3>
+        <div class="chips">
+          <span class="chip">Burp Suite</span>
+          <span class="chip">SQL Injection</span>
+          <span class="chip">XSS</span>
+          <span class="chip">CSRF</span>
+          <span class="chip">File Inclusion</span>
+          <span class="chip">File Upload</span>
+        </div>
+      </div>
+      <div class="arsenal-cat rv rv-d2">
+        <h3 data-count="03">Exploit</h3>
+        <div class="chips">
+          <span class="chip">Metasploit</span>
+          <span class="chip">Command Execution</span>
+          <span class="chip">Brute Force</span>
+        </div>
+      </div>
+      <div class="arsenal-cat rv rv-d3">
+        <h3 data-count="04">Systems</h3>
+        <div class="chips">
+          <span class="chip">Kali Linux</span>
+          <span class="chip">Linux</span>
+          <span class="chip">Windows</span>
+          <span class="chip">VirtualBox</span>
+        </div>
+      </div>
+      <div class="arsenal-cat rv rv-d4">
+        <h3 data-count="08">Dev</h3>
+        <div class="chips">
+          <span class="chip">Python</span>
+          <span class="chip">Bash</span>
+          <span class="chip">SQL</span>
+          <span class="chip">C</span>
+          <span class="chip">Java</span>
+          <span class="chip">HTML</span>
+          <span class="chip">Markdown</span>
+          <span class="chip">Git / GitHub</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== PROJECTS ========== -->
+<section id="projects">
+  <div class="container">
+    <h2 class="rv"><span class="sec-num">04</span> Projects</h2>
+    <p class="sub rv">Security tools and lab environments I've built and documented.</p>
+    <div class="proj-filters rv" id="filters" role="group" aria-label="Filter projects">
+      <button class="fbtn active" data-f="all">All</button>
+      <button class="fbtn" data-f="cybersecurity">Cybersecurity</button>
+      <button class="fbtn" data-f="web">Web</button>
+    </div>
+
+    <!-- Featured: PRISM -->
+    <article class="featured rv" data-cat="cybersecurity web" data-label="Cybersecurity · Web" id="feat-prism"
+      tabindex="0" role="button" aria-haspopup="dialog"
+      data-title="PRISM — AI Prompt Injection Scanner"
+      data-desc="Regex filters miss obfuscated prompt-injection attacks while LLM-only classifiers are too slow for production. PRISM is a full-stack detection console that fuses ~25 weighted regex signatures across 7 attack categories with an LLM semantic classifier and an evasion-reversing normalizer into one confidence-weighted, fail-closed verdict, hardened with rate limiting for public deployment."
+      data-tags="Python,Flask,Regex/NLP,Anthropic/Groq APIs"
+      data-links='[{"label":"GitHub","href":"https://github.com/Arjun-7x"},{"label":"Live Demo","href":"https://prism-ai-llm-injection-scanner.onrender.com","primary":true}]'>
+      <div class="feat-body">
+        <div class="feat-label"><i></i> Featured · Cybersecurity · Web</div>
+        <h3>PRISM — AI Prompt Injection Scanner</h3>
+        <p class="desc">Regex filters miss obfuscated prompt-injection attacks while LLM-only classifiers are too slow for production. PRISM fuses weighted regex signatures with an LLM semantic classifier and an evasion-reversing normalizer into one confidence-weighted, fail-closed verdict.</p>
+        <div class="feat-meta">
+          <div class="feat-meta-row"><span class="k">Problem</span><span class="v">Obfuscated prompt-injection bypasses simple filters; pure LLM checks are too slow for production.</span></div>
+          <div class="feat-meta-row"><span class="k">Solution</span><span class="v">Hybrid pipeline: normalization → ~25 signatures (7 categories) → LLM classifier → confidence-weighted verdict.</span></div>
+          <div class="feat-meta-row"><span class="k">Stack</span><span class="v">Python · Flask · Regex/NLP · Anthropic / Groq APIs</span></div>
+        </div>
+        <div class="tags">
+          <span class="pill">Python</span><span class="pill">Flask</span><span class="pill">Regex/NLP</span><span class="pill">Anthropic/Groq APIs</span>
+        </div>
+        <div class="btn-row" style="margin-top:20px">
+          <a class="btn btn-sm" href="https://github.com/Arjun-7x" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">GitHub ↗</a>
+          <a class="btn btn-sm btn-primary" href="https://prism-ai-llm-injection-scanner.onrender.com" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">Live Demo ↗</a>
+        </div>
+      </div>
+      <div class="feat-arch" aria-hidden="true">
+        <div class="arch-title">Detection pipeline</div>
+        <div class="arch-flow">
+          <div class="arch-step"><span class="as-num">01</span><span class="as-label">Input</span></div>
+          <div class="arch-step"><span class="as-num">02</span><span class="as-label">Normalization</span></div>
+          <div class="arch-step"><span class="as-num">03</span><span class="as-label">Signature Detection</span></div>
+          <div class="arch-step"><span class="as-num">04</span><span class="as-label">Semantic Classification</span></div>
+          <div class="arch-step"><span class="as-num">05</span><span class="as-label">Confidence Analysis</span></div>
+          <div class="arch-step"><span class="as-num">06</span><span class="as-label">Final Verdict</span></div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Secondary -->
+    <div class="proj-grid" id="projectGrid">
+      <article class="card proj-card rv" data-cat="cybersecurity" data-label="Cybersecurity" tabindex="0" role="button" aria-haspopup="dialog"
+        data-title="Home Cybersecurity Lab"
+        data-desc="Designed and built an isolated 4-VM virtual lab to safely practice offensive and defensive security techniques, with a segmented network for realistic pentest scenarios without risk to host systems. Deployed and hardened Kali Linux, Metasploitable2, Windows 10, and DVWA as vulnerable targets."
+        data-tags="VirtualBox,Kali Linux,Metasploitable2,DVWA"
+        data-links='[{"label":"GitHub","href":"https://github.com/Arjun-7x/cybersecurity-lab-setup.git"}]'>
+        <div class="proj-viz">
+          <span class="proj-num">01</span>
+          <svg viewBox="0 0 120 70"><rect x="8" y="8" width="34" height="22" rx="4"/><rect x="78" y="8" width="34" height="22" rx="4"/><rect x="8" y="42" width="34" height="22" rx="4"/><rect x="78" y="42" width="34" height="22" rx="4"/><path d="M42 19h36M42 53h36M25 30v12M95 30v12" stroke-dasharray="3 3"/></svg>
+        </div>
+        <div class="proj-body">
+          <div class="proj-cat"><i></i> Cybersecurity</div>
+          <h3>Home Cybersecurity Lab</h3>
+          <p class="desc">Isolated 4-VM lab with segmented network — Kali Linux, Metasploitable2, Windows 10, and DVWA for safe offensive and defensive practice.</p>
+          <div class="tags"><span class="pill">VirtualBox</span><span class="pill">Kali Linux</span><span class="pill">Metasploitable2</span><span class="pill">DVWA</span></div>
+          <div class="proj-footer">
+            <a class="btn btn-sm" href="https://github.com/Arjun-7x/cybersecurity-lab-setup.git" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">GitHub</a>
+            <span class="view-hint">View details →</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="card proj-card rv rv-d1" data-cat="web" data-label="Web" tabindex="0" role="button" aria-haspopup="dialog"
+        data-title="INFRA — Password Risk & Fortification Analyzer"
+        data-desc="Most password meters give a shallow score with no real benchmarking. INFRA combines entropy estimation, structural pattern detection (repeats, sequences, keyboard walks, leetspeak), dictionary matching, and a privacy-preserving breach check via HIBP's k-anonymity API into a single 0–100 score with recommendations — zero plaintext password logging."
+        data-tags="Python,Flask,SQLite,HIBP API,pytest"
+        data-links='[{"label":"GitHub","href":"https://github.com/Arjun-7x"},{"label":"Live Demo","href":"https://infra-password-annalyser-1.onrender.com","primary":true}]'>
+        <div class="proj-viz">
+          <span class="proj-num">02</span>
+          <svg viewBox="0 0 120 70"><path d="M14 52a46 46 0 0 1 92 0"/><path d="M60 52 82 24" stroke-width="2.4"/><circle cx="60" cy="52" r="4"/><path d="M22 52h6M92 52h6M60 14v6" stroke-opacity=".5"/></svg>
+        </div>
+        <div class="proj-body">
+          <div class="proj-cat web"><i></i> Web</div>
+          <h3>INFRA — Password Risk Analyzer</h3>
+          <p class="desc">Entropy, pattern detection, dictionary matching, and HIBP k-anonymity breach check into a single 0–100 score — zero plaintext logging.</p>
+          <div class="tags"><span class="pill">Python</span><span class="pill">Flask</span><span class="pill">SQLite</span><span class="pill">HIBP API</span></div>
+          <div class="proj-footer">
+            <a class="btn btn-sm" href="https://github.com/Arjun-7x" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">GitHub</a>
+            <a class="btn btn-sm btn-primary" href="https://infra-password-annalyser-1.onrender.com" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">Live Demo</a>
+            <span class="view-hint">View details →</span>
+          </div>
+        </div>
+      </article>
+          <article class="card proj-card rv rv-d2" data-cat="cybersecurity web" data-label="Cybersecurity · Web" tabindex="0" role="button" aria-haspopup="dialog"
+        data-title="SPIDERLY — Network Reconnaissance &amp; Intelligence Platform"
+        data-desc="Recon output is often static and hard to interpret, with little evidence tying findings to observations. SPIDERLY is a full-stack recon platform (FastAPI + live dashboard) with an async TCP scanner, banner-based service identification, passive HTTP metadata collection, and an evidence-only findings engine — streaming live scan events over WebSocket, storing history in SQLite, generating HTML reports, and enforcing strict input validation."
+        data-tags="Python,FastAPI,WebSocket,SQLite,asyncio"
+        data-links='[{"label":"Live Demo","href":"https://spiderly.onrender.com","primary":true}]'>
+        <div class="proj-viz">
+          <span class="proj-num">03</span>
+          <svg viewBox="0 0 120 70"><circle cx="60" cy="35" r="6"/><path d="M60 29V8M60 41v21M54 35H14M66 35h40M55 31 28 12M65 31l27-19M55 39 28 58M65 39l27 19" stroke-opacity=".7"/><circle cx="60" cy="35" r="18" stroke-dasharray="2 4" stroke-opacity=".5"/></svg>
+        </div>
+        <div class="proj-body">
+          <div class="proj-cat"><i></i> Cybersecurity · Web</div>
+          <h3>SPIDERLY — Recon &amp; Intelligence Platform</h3>
+          <p class="desc">Async TCP scanner, banner-based service ID, passive HTTP metadata, and an evidence-only findings engine with live WebSocket events, SQLite history, and HTML reports.</p>
+          <div class="tags"><span class="pill">Python</span><span class="pill">FastAPI</span><span class="pill">WebSocket</span><span class="pill">SQLite</span></div>
+          <div class="proj-footer">
+            <a class="btn btn-sm btn-primary" href="https://spiderly.onrender.com" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">Live Demo</a>
+            <span class="view-hint">View details →</span>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ========== LABS ========== -->
+<section id="labs">
+  <div class="container">
+    <h2 class="rv"><span class="sec-num">05</span> Lab Journal</h2>
+    <p class="sub rv">Documented exploitation work and structured security writeups.</p>
+    <div class="labs-list">
+      <article class="lab-card rv">
+        <div class="lab-head">
+          <div>
+            <h3>vsftpd 2.3.4 Backdoor</h3>
+            <div class="lab-meta">
+              <span class="lg">log/01</span>
+              <span class="cve">CVE-2011-2523</span>
+              <span>Metasploitable2</span>
+              <span class="st">Documented</span>
+            </div>
+          </div>
+        </div>
+        <div class="lab-pipeline">
+          <div><b>01 Recon</b><p>Vulnerable FTP service identified via Nmap version scan.</p></div>
+          <div><b>02 Enumerate</b><p>Service confirmed as vsftpd 2.3.4 on Metasploitable2.</p></div>
+          <div><b>03 Exploit</b><p>Metasploit vsftpd_234_backdoor module.</p></div>
+          <div><b>04 Access</b><p>Root-level Meterpreter session obtained.</p></div>
+        </div>
+        <div class="lab-foot">
+          <div class="tags"><span class="pill">Nmap</span><span class="pill">Metasploit</span></div>
+          <a class="btn btn-sm" href="https://github.com/Arjun-7x/Exploit-diary.git" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        </div>
+      </article>
+
+      <article class="lab-card rv">
+        <div class="lab-head">
+          <div>
+            <h3>SQL Injection Series</h3>
+            <div class="lab-meta">
+              <span class="lg">log/02</span>
+              <span>18 labs</span>
+              <span>PortSwigger</span>
+              <span class="st">Completed</span>
+            </div>
+          </div>
+        </div>
+        <div class="lab-pipeline">
+          <div><b>01 Scope</b><p>18 SQL injection labs on PortSwigger Web Security Academy.</p></div>
+          <div><b>02 Techniques</b><p>UNION-based, error-based, blind (Boolean / time / OOB).</p></div>
+          <div><b>03 Bypass</b><p>WAF bypass via XML encoding where applicable.</p></div>
+          <div><b>04 Output</b><p>Full Burp Suite walkthroughs, completed in one week.</p></div>
+        </div>
+        <div class="lab-foot">
+          <div class="tags"><span class="pill">PortSwigger</span><span class="pill">Burp Suite</span></div>
+          <a class="btn btn-sm" href="https://arjun-7x.github.io/Sqli-Adventures/" target="_blank" rel="noopener noreferrer">Writeup ↗</a>
+        </div>
+      </article>
+
+      <article class="lab-card rv">
+        <div class="lab-head">
+          <div>
+            <h3>DVWA ExploitBook</h3>
+            <div class="lab-meta">
+              <span class="lg">log/03</span>
+              <span>9 vulnerability classes</span>
+              <span>49 exploits</span>
+              <span class="st ip">In progress</span>
+            </div>
+          </div>
+        </div>
+        <div class="lab-pipeline">
+          <div><b>01 Scope</b><p>9 vulnerability classes across Low / Medium / High tiers.</p></div>
+          <div><b>02 Complete</b><p>SQLi &amp; Blind SQLi fully documented — each class completed within 3 days.</p></div>
+          <div><b>03 In progress</b><p>XSS, CSRF, Command Execution, File Inclusion, Upload, Brute Force.</p></div>
+          <div><b>04 Output</b><p>Navigable writeup site — 19 SQLi + 30 Blind SQLi exploits.</p></div>
+        </div>
+        <div class="lab-foot">
+          <div class="tags"><span class="pill">DVWA</span><span class="pill">Vulnerability Analysis</span></div>
+          <a class="btn btn-sm" href="https://arjun-7x.github.io/DVWA-ExploitBook/" target="_blank" rel="noopener noreferrer">Writeup ↗</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ========== CERTS ========== -->
+<section id="certifications">
+  <div class="container">
+    <h2 class="rv"><span class="sec-num">06</span> Credentials</h2>
+    <p class="sub rv">Certifications and internship credentials earned so far.</p>
+    <div class="certs-grid">
+      <div class="card cert-card rv">
+        <svg class="seal" viewBox="0 0 60 60" fill="none" aria-hidden="true">
+          <path d="M30 3 54 16v28L30 57 6 44V16z" stroke="#38bdf8" stroke-width="1.5" fill="rgba(56,189,248,.08)"/>
+          <path d="M30 12 46 21v18L30 48 14 39V21z" stroke="#a78bfa" stroke-opacity=".55"/>
+          <path d="m22 30 6 6 11-12" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div class="cert-info">
+          <p class="issuer">EC-Council</p>
+          <h3>Certified Ethical Hacker (CEH)</h3>
+          <div class="cid-row">
+            <span class="cid">ECC8450239716</span>
+            <button type="button" class="btn btn-sm" data-copy="ECC8450239716">Copy ID</button>
+          </div>
+        </div>
+      </div>
+      <div class="card cert-card rv rv-d1">
+        <svg class="seal" viewBox="0 0 60 60" fill="none" aria-hidden="true">
+          <path d="M30 3 54 16v28L30 57 6 44V16z" stroke="#38bdf8" stroke-width="1.5" fill="rgba(56,189,248,.08)"/>
+          <path d="M30 12 46 21v18L30 48 14 39V21z" stroke="#a78bfa" stroke-opacity=".55"/>
+          <path d="M21 39V22h18M30 22v17" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+        <div class="cert-info">
+          <p class="issuer">TryHackMe · June 2026</p>
+          <h3>Pre Security Learning Path</h3>
+          <div class="cid-row">
+            <span class="cid">THM-X6CQRAQ0SD</span>
+            <button type="button" class="btn btn-sm" data-copy="THM-X6CQRAQ0SD">Copy ID</button>
+          </div>
+        </div>
+      </div>
+          <div class="card cert-card rv rv-d2">
+        <svg class="seal" viewBox="0 0 60 60" fill="none" aria-hidden="true">
+          <path d="M30 3 54 16v28L30 57 6 44V16z" stroke="#38bdf8" stroke-width="1.5" fill="rgba(56,189,248,.08)"/>
+          <path d="M30 12 46 21v18L30 48 14 39V21z" stroke="#a78bfa" stroke-opacity=".55"/>
+          <path d="M22 36h16M22 30h16M22 24h10" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+        <div class="cert-info">
+          <p class="issuer">InternNova · Oct 2026</p>
+          <h3>Cyber Security Internship Certificate</h3>
+          <div class="cid-row">
+            <span class="cid">IN/26/CS3935</span>
+            <button type="button" class="btn btn-sm" data-copy="IN/26/CS3935">Copy ID</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== PROFILE CTA ========== -->
+<section id="resume" aria-label="Profiles">
+  <div class="container">
+    <div class="resume-cta rv">
+      <h2>Want the full profile?</h2>
+      <p class="sub">Open to internships and cybersecurity opportunities. Review projects on GitHub or connect on LinkedIn.</p>
+      <div class="btn-row" style="justify-content:center;margin-top:0">
+        <a class="btn btn-primary" href="https://github.com/Arjun-7x" target="_blank" rel="noopener noreferrer">View GitHub ↗</a>
+        <a class="btn" href="http://www.linkedin.com/in/arjun-7x" target="_blank" rel="noopener noreferrer">Connect on LinkedIn ↗</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== CONTACT ========== -->
+<section id="contact">
+  <div class="container">
+    <div class="contact-wrap rv">
+      <div class="contact-left">
+        <h2 class="cta">Let's build something secure.</h2>
+        <p class="desc">Open to internship and cybersecurity opportunities. Reach out directly or use the form.</p>
+        <div class="clist">
+          <div class="crow">
+            <span class="ico">@</span>
+            <a class="t" href="mailto:arjunkanagala7@gmail.com">arjunkanagala7@gmail.com</a>
+            <button type="button" id="copyEmail" class="btn btn-sm">Copy</button>
+          </div>
+          <a class="crow" href="https://github.com/Arjun-7x" target="_blank" rel="noopener noreferrer">
+            <span class="ico">GH</span><span class="t">github.com/Arjun-7x</span>
+          </a>
+          <a class="crow" href="http://www.linkedin.com/in/arjun-7x" target="_blank" rel="noopener noreferrer">
+            <span class="ico">in</span><span class="t">linkedin.com/in/arjun-7x</span>
+          </a>
+        </div>
+      </div>
+      <div class="contact-form-wrap">
+        <form id="contactForm" novalidate>
+          <div>
+            <label for="fn">Name</label>
+            <input id="fn" type="text" name="name" placeholder="Your name" required autocomplete="name" aria-describedby="e-fn">
+            <p class="err" id="e-fn"></p>
+          </div>
+          <div>
+            <label for="fe">Email</label>
+            <input id="fe" type="email" name="email" placeholder="Your email" required autocomplete="email" aria-describedby="e-fe">
+            <p class="err" id="e-fe"></p>
+          </div>
+          <div>
+            <label for="fm">Message</label>
+            <textarea id="fm" name="message" rows="4" placeholder="Your message" required aria-describedby="e-fm"></textarea>
+            <p class="err" id="e-fm"></p>
+          </div>
+          <button type="submit" class="btn btn-primary" style="justify-content:center;width:100%">Send Message</button>
+          <p class="status-msg" id="formNote" role="status" aria-live="polite">Front-end only — no backend connected. Submitting opens your email client with a pre-filled message.</p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="container">© 2026 Arjun Kanagala · Built with HTML, CSS &amp; JavaScript</div>
+</footer>
+
+<button id="backTop" aria-label="Back to top">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle" hidden>
+  <div class="m-back" data-close></div>
+  <div class="m-panel">
+    <button class="m-x" data-close aria-label="Close details">×</button>
+    <div class="proj-cat" id="mCat"></div>
+    <h3 id="mTitle"></h3>
+    <p class="desc" id="mDesc"></p>
+    <div class="m-meta">
+      <div class="mk">Technologies</div>
+      <div class="tags" id="mTags"></div>
+      <div class="links" id="mLinks" style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  const $ = (s, e = document) => e.querySelector(s);
+  const $$ = (s, e = document) => [...e.querySelectorAll(s)];
+  const EMAIL = 'arjunkanagala7@gmail.com';
+  const nav = $('#nav'), links = $('#navLinks'), ham = $('#hamburger'), scrim = $('#scrim'), ind = $('#nav-ind');
+  const toast = (m) => {
+    const t = $('#toast');
+    t.textContent = m;
+    t.classList.add('on');
+    clearTimeout(toast._t);
+    toast._t = setTimeout(() => t.classList.remove('on'), 1800);
+  };
+
+  // Mobile nav
+  const setMenu = (o) => {
+    links.classList.toggle('open', o);
+    scrim.classList.toggle('on', o);
+    ham.setAttribute('aria-expanded', String(o));
+  };
+  ham.onclick = () => setMenu(!links.classList.contains('open'));
+  scrim.onclick = () => setMenu(false);
+  $$('a', links).forEach(a => a.addEventListener('click', () => setMenu(false)));
+
+  // Scroll: nav, active, progress, back-top
+  const secs = $$('section[id]');
+  const navA = $$('a', links);
+  const bt = $('#backTop');
+  const prog = $('#scroll-prog');
+  let tick = false;
+
+  function placeInd() {
+    const a = $('a.active', links);
+    if (!a || innerWidth <= 900) { ind.style.opacity = '0'; return; }
+    ind.style.opacity = '1';
+    ind.style.width = a.offsetWidth + 'px';
+    ind.style.transform = `translateX(${a.offsetLeft}px)`;
+  }
+
+  function onScroll() {
+    tick = false;
+    let cur = '';
+    secs.forEach(s => { if (scrollY + 140 >= s.offsetTop) cur = s.id; });
+    navA.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + cur));
+    nav.classList.toggle('scrolled', scrollY > 30);
+    bt.classList.toggle('show', scrollY > 480);
+    const m = document.documentElement.scrollHeight - innerHeight;
+    prog.style.transform = `scaleX(${m > 0 ? scrollY / m : 0})`;
+    placeInd();
+  }
+
+  addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(onScroll); } }, { passive: true });
+  addEventListener('resize', placeInd);
+  onScroll();
+  bt.onclick = () => scrollTo({ top: 0, behavior: 'smooth' });
+
+  // Reveal
+  const io = new IntersectionObserver(es => {
+    es.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.1 });
+  $$('.rv').forEach(el => io.observe(el));
+
+  // Counters
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const cio = new IntersectionObserver(es => {
+    es.forEach(e => {
+      if (!e.isIntersecting) return;
+      cio.unobserve(e.target);
+      const el = e.target, to = +el.dataset.to;
+      if (calm) { el.textContent = to; return; }
+      let t0;
+      const f = (t) => {
+        t0 ??= t;
+        const p = Math.min((t - t0) / 900, 1);
+        el.textContent = Math.round(to * (1 - Math.pow(1 - p, 3)));
+        if (p < 1) requestAnimationFrame(f);
+      };
+      requestAnimationFrame(f);
+    });
+  }, { threshold: 0.4 });
+  $$('[data-to]').forEach(el => cio.observe(el));
+
+  // Project filter
+  $$('#filters .fbtn').forEach(b => b.onclick = () => {
+    $$('#filters .fbtn').forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    const f = b.dataset.f;
+    const feat = $('#feat-prism');
+    if (feat) {
+      const show = f === 'all' || (feat.dataset.cat || '').split(' ').includes(f);
+      feat.style.display = show ? '' : 'none';
+    }
+    $$('#projectGrid .proj-card').forEach(c => {
+      const show = f === 'all' || (c.dataset.cat || '').split(' ').includes(f);
+      c.classList.toggle('hidden-card', !show);
+      if (show) { c.classList.remove('pop'); void c.offsetWidth; c.classList.add('pop'); }
+    });
+  });
+
+  // Modal
+  const modal = $('#modal');
+  let lastFocus = null;
+
+  function openModal(el) {
+    lastFocus = document.activeElement;
+    const cat = el.dataset.label || '';
+    const isWeb = (el.dataset.cat || '').includes('web') && !(el.dataset.cat || '').includes('cybersecurity') || cat.includes('Web');
+    $('#mCat').innerHTML = `<i></i> ${cat}`;
+    $('#mCat').className = 'proj-cat' + (isWeb && !cat.includes('Cybersecurity') ? ' web' : '');
+    $('#mTitle').textContent = el.dataset.title || '';
+    $('#mDesc').textContent = el.dataset.desc || '';
+    const tags = (el.dataset.tags || '').split(',').filter(Boolean);
+    $('#mTags').innerHTML = tags.map(t => `<span class="pill">${t.trim()}</span>`).join('');
+    let links = [];
+    try { links = JSON.parse(el.dataset.links || '[]'); } catch (_) {}
+    $('#mLinks').innerHTML = links.map(l =>
+      `<a class="btn btn-sm${l.primary ? ' btn-primary' : ''}" href="${l.href}" target="_blank" rel="noopener noreferrer">${l.label} ↗</a>`
+    ).join('');
+    modal.hidden = false;
+    document.body.style.overflow = 'hidden';
+    requestAnimationFrame(() => { modal.classList.add('open'); $('.m-x', modal).focus(); });
+  }
+
+  function closeModal() {
+    modal.classList.remove('open');
+    document.body.style.overflow = '';
+    setTimeout(() => { modal.hidden = true; lastFocus && lastFocus.focus(); }, 260);
+  }
+
+  $$('.proj-card, #feat-prism').forEach(c => {
+    c.addEventListener('click', e => { if (!e.target.closest('a')) openModal(c); });
+    c.addEventListener('keydown', e => {
+      if ((e.key === 'Enter' || e.key === ' ') && e.target === c) { e.preventDefault(); openModal(c); }
+    });
+  });
+  modal.addEventListener('click', e => { if (e.target.hasAttribute('data-close')) closeModal(); });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') { if (!modal.hidden) closeModal(); setMenu(false); }
+    if (e.key === 'Tab' && !modal.hidden) {
+      const f = $$('button, a[href]', modal).filter(x => x.offsetParent);
+      if (!f.length) return;
+      const a = f[0], z = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); }
+      else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); }
+    }
+  });
+
+  // Copy helpers
+  async function copyText(text, btn, okLabel, failLabel) {
+    let ok = false;
+    try { await navigator.clipboard.writeText(text); ok = true; }
+    catch (_) {
+      const ta = document.createElement('textarea');
+      ta.value = text; document.body.appendChild(ta); ta.select();
+      try { ok = document.execCommand('copy'); } catch (_) {}
+      ta.remove();
+    }
+    if (btn) {
+      const orig = btn.textContent;
+      btn.textContent = ok ? (okLabel || 'Copied') : (failLabel || 'Failed');
+      setTimeout(() => { btn.textContent = orig; }, 1600);
+    }
+    toast(ok ? 'Copied to clipboard' : 'Could not copy — select manually');
+    return ok;
+  }
+
+  $('#copyEmail').onclick = (e) => copyText(EMAIL, e.currentTarget, 'Copied', 'Failed');
+  $$('[data-copy]').forEach(b => b.onclick = () => copyText(b.dataset.copy, b, 'Copied', 'Failed'));
+
+  // Contact form
+  const form = $('#contactForm'), note = $('#formNote');
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    let bad = false;
+    [['fn', 'Enter your name.'], ['fe', 'Enter a valid email address.'], ['fm', 'Write a message.']].forEach(([id, msg]) => {
+      const i = $('#' + id), v = i.value.trim(), ok = v && i.checkValidity();
+      i.setAttribute('aria-invalid', String(!ok));
+      $('#e-' + id).textContent = ok ? '' : msg;
+      if (!ok) bad = true;
+    });
+    note.className = 'status-msg';
+    if (bad) {
+      note.classList.add('bad');
+      note.textContent = 'Fix the highlighted fields and try again.';
+      form.classList.remove('shake'); void form.offsetWidth; form.classList.add('shake');
+      toast('Fix the highlighted fields');
+      return;
+    }
+    const d = Object.fromEntries(new FormData(form));
+    const href = `mailto:${EMAIL}?subject=${encodeURIComponent('Portfolio message from ' + d.name)}&body=${encodeURIComponent(d.message + '\n\n— ' + d.name + ' (' + d.email + ')')}`;
+    note.classList.add('ok');
+    note.innerHTML = `Nothing was sent from this page. <a href="${href}">Open in your email app</a> or write to ${EMAIL} directly.`;
+    toast('Message ready — open it in your email app');
+  });
+
+  // Particles (desktop, motion ok)
+  (() => {
+    const c = $('#particles');
+    if (calm || innerWidth < 900 || (navigator.hardwareConcurrency || 4) < 4) return;
+    const ctx = c.getContext('2d');
+    let w, h, P;
+    const rs = () => {
+      w = c.width = innerWidth; h = c.height = innerHeight;
+      P = Array.from({ length: Math.min(40, (w * h / 42000) | 0) }, () => ({
+        x: Math.random() * w, y: Math.random() * h,
+        vx: (Math.random() - .5) * .18, vy: (Math.random() - .5) * .18,
+        r: 1 + Math.random() * 1.2
+      }));
+    };
+    rs();
+    addEventListener('resize', rs);
+    (function frame() {
+      if (!document.hidden) {
+        ctx.clearRect(0, 0, w, h);
+        for (const p of P) {
+          p.x = (p.x + p.vx + w) % w;
+          p.y = (p.y + p.vy + h) % h;
+        }
+        for (let i = 0; i < P.length; i++) {
+          ctx.beginPath();
+          ctx.arc(P[i].x, P[i].y, P[i].r, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(125,211,252,.35)';
+          ctx.fill();
+          for (let j = i + 1; j < P.length; j++) {
+            const d = Math.hypot(P[i].x - P[j].x, P[i].y - P[j].y);
+            if (d < 140) {
+              ctx.strokeStyle = `rgba(167,139,250,${.14 * (1 - d / 140)})`;
+              ctx.lineWidth = .7;
+              ctx.beginPath();
+              ctx.moveTo(P[i].x, P[i].y);
+              ctx.lineTo(P[j].x, P[j].y);
+              ctx.stroke();
+            }
+          }
+        }
+      }
+      requestAnimationFrame(frame);
+    })();
+  })();
+})();
+</script>
+</body>
+</html>
